@@ -1,0 +1,31 @@
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: nginx-gateway
+    restart: unless-stopped
+
+    ports:
+      - "192.168.1.100:4000:4000"
+      - "192.168.1.100:4001:4001"
+      - "192.168.1.100:8642:8642"
+      - "192.168.1.100:8787:8787"
+      - "192.168.1.100:8788:8788"
+      - "192.168.1.100:9119:9119"
+      - "192.168.1.100:9377:9377"
+      - "192.168.1.100:6080:6080"
+
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./conf.d:/etc/nginx/conf.d:ro
+
+    networks:
+      - agent-network
+      - ai-gateway-network
+
+networks:
+  agent-network:
+    external: true
+    name: agent-network
+  ai-gateway-network:
+    external: true
+    name: ai-gateway-network
